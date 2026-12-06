@@ -3,6 +3,9 @@ on:
   workflow_dispatch:
   schedule:
     - cron: '30 7 * * 1-5'
+concurrency:
+  group: market-update
+  cancel-in-progress: false
 permissions:
   contents: write
 jobs:
@@ -17,5 +20,5 @@ jobs:
       - run: |
           git config user.name 'radar-bot'
           git config user.email 'radar-bot@users.noreply.github.com'
-          git add data.json
+          git add data.json history.json
           git diff --cached --quiet || (git commit -m 'Update market data' && git push)
